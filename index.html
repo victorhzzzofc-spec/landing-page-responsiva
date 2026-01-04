@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ragezeed — Portfólio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0810;
+            --card-deep: rgba(15, 12, 25, 0.7);
+            --accent: #b27ee6;
+            --accent-glow: rgba(178, 126, 230, 0.3);
+            --text: #f0f0f5;
+            --text-muted: #a0a0b8;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        /* CONFIGURAÇÃO PARA O MOUSE CUSTOMIZADO */
+        @media (hover: hover) and (pointer: fine) {
+            body { cursor: none; }
+            a, button, .gh-name, .nav-icon, .github-card, .tag { cursor: none; }
+        }
+
+        .cursor-dot {
+            width: 5px;
+            height: 5px;
+            background-color: var(--accent);
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-outline {
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid var(--accent);
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9998;
+            pointer-events: none;
+            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+
+        .cursor-active {
+            width: 35px;
+            height: 35px;
+            background-color: var(--accent-glow);
+            border-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(178, 126, 230, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(88, 101, 242, 0.1) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .fixed-nav {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            background: rgba(15, 12, 25, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 10px 24px;
+            border-radius: 40px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .nav-indicator {
+            position: absolute;
+            top: 0;
+            height: 2px;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 6px 12px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active { color: var(--text); }
+        .nav-divider { width: 1px; height: 20px; background: var(--border); }
+
+        .nav-icon {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .nav-icon:hover { color: var(--accent); transform: scale(1.1); }
+
+        .hero-mini { padding-top: 120px; text-align: center; margin-bottom: 60px; }
+        .hero-mini h1 { font-size: 2.8rem; font-weight: 800; }
+        .hero-mini h1 span {
+            background: linear-gradient(90deg, #b27ee6, #d9a7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub { color: var(--text-muted); font-size: 1.1rem; margin-top: 10px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+        
+        .about-box { margin-bottom: 50px; }
+        .skills-wrapper { margin-top: 50px; margin-bottom: 80px; }
+
+        .glass-container {
+            background: var(--card-deep);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title-mini {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .text-small { font-size: 1.1rem; color: var(--text-muted); line-height: 1.8; }
+
+        .skills-grid-horizontal { display: flex; gap: 25px; justify-content: space-between; }
+        .skill-card-compact {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+        .skill-card-compact:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-header { color: var(--accent); font-weight: 700; margin-bottom: 15px; font-size: 1rem; }
+        .skill-card-compact ul { list-style: none; }
+        .skill-card-compact li {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* EFEITO DE SELEÇÃO NAS TAGS */
+        .tag {
+            font-size: 10px;
+            background: rgba(178, 126, 230, 0.1);
+            padding: 3px 8px;
+            border-radius: 5px;
+            color: var(--accent);
+            border: 1px solid rgba(178, 126, 230, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+        }
+
+        .tag:hover {
+            transform: scale(1.15) translateY(-2px);
+            background: rgba(178, 126, 230, 0.25);
+            box-shadow: 0 5px 15px var(--accent-glow);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .profile-section { margin: 100px 0; display: flex; justify-content: center; }
+        .profile-card {
+            background: #050505;
+            width: 100%;
+            max-width: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+            padding-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .card-banner {
+            background: url('https://wallpaperaccess.com/full/171227.jpg') no-repeat center center;
+            background-size: cover;
+            height: 180px;
+        }
+
+        .card-inner { padding: 0 20px; position: relative; }
+        .avatar-container { display: inline-block; margin-top: -60px; position: relative; }
+        .avatar-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid #050505;
+            background: #111;
+            object-fit: cover;
+        }
+
+        .status-online {
+            width: 28px;
+            height: 28px;
+            background: #23a55a;
+            border-radius: 50%;
+            border: 4px solid #050505;
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+        }
+
+        .display-name { font-size: 1.8rem; font-weight: 700; color: white; }
+        .user-handle { color: #888; font-size: 1.1rem; }
+
+        .section-anchor { margin-top: 80px; margin-bottom: 60px; }
+        .projects-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .section-title { font-size: 2rem; font-weight: 700; }
+
+        .project-category-title {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin: 40px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .project-category-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .projects-github-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .github-card {
+            background: rgba(15, 12, 25, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 140px;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .github-card:hover { border-color: #30363d; background: rgba(255, 255, 255, 0.02); }
+
+        .gh-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .gh-icon { color: var(--text-muted); }
+        .gh-name { color: #58a6ff; font-weight: 600; font-size: 1rem; }
+        .gh-name:hover { text-decoration: underline; }
+        .gh-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+        .gh-stats { display: none !important; }
+
+        footer { padding: 80px 20px; text-align: center; color: var(--text-muted); }
+
+        @media (max-width: 768px) {
+            .skills-grid-horizontal, .projects-github-grid {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="bg-glow"></div>
+
+    <nav class="fixed-nav">
+        <div class="nav-container">
+            <div class="nav-indicator"></div>
+            <a href="#about" class="nav-link active">Sobre</a>
+            <a href="#projects" class="nav-link">Projetos</a>
+            <div class="nav-divider"></div>
+            <a href="https://discord.com" target="_blank" class="nav-icon discord" title="Discord">
+                <svg width="20" height="20" viewBox="0 0 127.14 96.36" fill="currentColor">
+                    <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.71,32.65-1.82,56.6.31,80.21h0A105.73,105.73,0,0,0,32.36,96.36,77.7,77.7,0,0,0,39.22,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1,105.25,105.25,0,0,0,32.05-16.14h0C129.58,52.84,121,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                </svg>
+            </a>
+            <a href="https://github.com/ragezeed" target="_blank" class="nav-icon github" title="GitHub">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.113.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="about" class="full-view-section">
+            <header class="hero-mini">
+                <h1>oi! eu sou o <span>Ragezeed</span></h1>
+                <p class="hero-sub">apenas dormindo e codando coisas legais</p>
+            </header>
+
+            <div class="glass-container mini-section about-box">
+                <h2 class="section-title-mini">Sobre mim</h2>
+                <p class="text-small">Sou um desenvolvedor autodidata que adora criar coisas aleatórias. Quando não estou programando, estou jogando ou assistindo algo. Focado em transformar ideias em código limpo e funcional.</p>
+            </div>
+
+            <div class="skills-wrapper">
+                <h2 class="section-title-mini">Habilidades</h2>
+                <div class="skills-grid-horizontal">
+                    <div class="skill-card-compact">
+                        <div class="skill-header">Linguagens</div>
+                        <ul>
+                            <li>JS <span class="tag">Experiente</span></li>
+                            <li>TS <span class="tag">Intermediário</span></li>
+                            <li>PY <span class="tag">Intermediário</span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-card-compact">
+                        <div class="skill-header">Frontend</div>
+                        <ul>
+                            <li>Vue <span class="tag">Experiente</span></li>
+                            <li>Tailwind <span class="tag">Experiente</span></li>
+                            <li>HTML/CSS <span class="tag">Experiente</span></li>
+                        </ul>
+                    </div>
+                    <div class="skill-card-compact">
+                        <div class="skill-header">Backend</div>
+                        <ul>
+                            <li>Node <span class="tag">Experiente</span></li>
+                            <li>Express <span class="tag">Intermediário</span></li>
+                            <li>Mongo <span class="tag">Intermediário</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-card">
+                <div class="card-banner"></div>
+                <div class="card-inner">
+                    <div class="avatar-container">
+                        <img src="https://github.com/ragezeed.png" alt="Ragezeed" class="avatar-img" onerror="this.src='https://ui-avatars.com/api/?name=Ragezeed&background=b27ee6&color=fff'"/>
+                        <div class="status-online"></div>
+                    </div>
+                    <div class="profile-data">
+                        <h2 class="display-name">Rage</h2>
+                        <span class="user-handle">ragezeed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-anchor">
+            <div class="projects-header">
+                <h2 class="section-title">Meus Projetos</h2>
+            </div>
+            
+            <h3 class="project-category-title">Projetos Grátis</h3>
+            <div class="projects-github-grid">
+                <a href="https://github.com/ragezeed/Nova-UI" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">Nova-UI</span>
+                    </div>
+                    <p class="gh-desc">Uma biblioteca de componentes minimalista para projetos Vue 3.</p>
+                </a>
+                <a href="https://github.com/ragezeed/QuickLink" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">QuickLink</span>
+                    </div>
+                    <p class="gh-desc">Encurtador de URLs focado em velocidade e estatísticas básicas.</p>
+                </a>
+                <a href="https://github.com/ragezeed/ZenMood" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">ZenMood</span>
+                    </div>
+                    <p class="gh-desc">Extensão de navegador que toca sons relaxantes enquanto você coda.</p>
+                </a>
+                <a href="https://github.com/ragezeed/ScriptGen" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">ScriptGen</span>
+                    </div>
+                    <p class="gh-desc">Gerador automático de templates para automação em Python.</p>
+                </a>
+                <a href="https://github.com/ragezeed/ColorPicker-CLI" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">ColorPicker-CLI</span>
+                    </div>
+                    <p class="gh-desc">Ferramenta de terminal para selecionar e converter cores em HEX/RGB.</p>
+                </a>
+                <a href="https://github.com/ragezeed/TaskFlow" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">TaskFlow</span>
+                    </div>
+                    <p class="gh-desc">Um gerenciador de tarefas simples que roda localmente no navegador.</p>
+                </a>
+            </div>
+
+            <h3 class="project-category-title">Projetos Pagos</h3>
+            <div class="projects-github-grid">
+                <a href="https://github.com/ragezeed/Vanguard-Shield" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">Vanguard-Shield</span>
+                    </div>
+                    <p class="gh-desc">Anti-cheat avançado com integração para servidores privados.</p>
+                </a>
+                <a href="https://github.com/ragezeed/Nebula-Host" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">Nebula-Host</span>
+                    </div>
+                    <p class="gh-desc">Painel de gerenciamento completo para revenda de hospedagem.</p>
+                </a>
+                <a href="https://github.com/ragezeed/Lumina-Analytics" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">Lumina-Analytics</span>
+                    </div>
+                    <p class="gh-desc">Dashboard de métricas em tempo real para bots de grande porte.</p>
+                </a>
+                <a href="https://github.com/ragezeed/Frost-Engine" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">Frost-Engine</span>
+                    </div>
+                    <p class="gh-desc">Framework personalizado para criação rápida de aplicações desktop.</p>
+                </a>
+                <a href="https://github.com/ragezeed/Titan-API" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">Titan-API</span>
+                    </div>
+                    <p class="gh-desc">Solução de backend robusta para sistemas de e-commerce escaláveis.</p>
+                </a>
+                <a href="https://github.com/ragezeed/Solaris-Portal" target="_blank" class="github-card">
+                    <div class="gh-header">
+                        <svg class="gh-icon" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7a.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-10.5v2.5c0 .552.448 1 1 1h6.75c.414 0 .75-.336.75-.75V1.5z"></path></svg>
+                        <span class="gh-name">Solaris-Portal</span>
+                    </div>
+                    <p class="gh-desc">Sistema de gerenciamento de membros com área logada e pagamentos.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Ragezeed — Construído com ☕</p>
+    </footer>
+
+    <script>
+        const cursorDot = document.querySelector(".cursor-dot");
+        const cursorOutline = document.querySelector(".cursor-outline");
+
+        window.addEventListener("mousemove", (e) => {
+            const posX = e.clientX;
+            const posY = e.clientY;
+
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 500, fill: "forwards" });
+        });
+
+        const interactives = document.querySelectorAll('a, .github-card, .nav-icon, .tag');
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => cursorOutline.classList.add('cursor-active'));
+            el.addEventListener('mouseleave', () => cursorOutline.classList.remove('cursor-active'));
+        });
+
+        const indicator = document.querySelector('.nav-indicator');
+        const links = document.querySelectorAll('.nav-link');
+
+        function moveIndicator(element) {
+            indicator.style.width = element.offsetWidth + 'px';
+            indicator.style.left = element.offsetLeft + 'px';
+        }
+
+        links.forEach(link => {
+            link.addEventListener('click', (e) => {
+                links.forEach(l => l.classList.remove('active'));
+                e.target.classList.add('active');
+                moveIndicator(e.target);
+            });
+        });
+
+        window.addEventListener('load', () => {
+            const activeLink = document.querySelector('.nav-link.active');
+            if(activeLink) moveIndicator(activeLink);
+        });
+
+        window.addEventListener('resize', () => {
+            const activeLink = document.querySelector('.nav-link.active');
+            if(activeLink) moveIndicator(activeLink);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+:root {
+    --bg-dark: #0a0810;
+    --card-deep: rgba(15, 12, 25, 0.7);
+    --accent: #b27ee6;
+    --accent-glow: rgba(178, 126, 230, 0.3);
+    --text: #f0f0f5;
+    --text-muted: #a0a0b8;
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.bg-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(178, 126, 230, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(88, 101, 242, 0.1) 0%, transparent 40%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.fixed-nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+.nav-container {
+    background: rgba(15, 12, 25, 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 10px 24px;
+    border-radius: 40px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.nav-indicator {
+    position: absolute;
+    top: 0;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 5;
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 12px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text);
+}
+
+.nav-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border);
+}
+
+.nav-icon {
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.nav-icon:hover {
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+.hero-mini {
+    padding-top: 120px;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.hero-mini h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+}
+
+.hero-mini h1 span {
+    background: linear-gradient(90deg, #b27ee6, #d9a7ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.about-box {
+    margin-bottom: 50px;
+}
+
+.skills-wrapper {
+    margin-top: 50px;
+    margin-bottom: 80px;
+}
+
+.glass-container {
+    background: var(--card-deep);
+    border: 1px solid var(--border);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.section-title-mini {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.text-small { 
+    font-size: 1.1rem;
+    color: var(--text-muted); 
+    line-height: 1.8;
+}
+
+.skills-grid-horizontal {
+    display: flex;
+    gap: 25px;
+    justify-content: space-between;
+}
+
+.skill-card-compact {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
+}
+
+.skill-card-compact:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.skill-header {
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.skill-card-compact ul { list-style: none; }
+.skill-card-compact li {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tag {
+    font-size: 10px;
+    background: rgba(178, 126, 230, 0.1);
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: var(--accent);
+    border: 1px solid rgba(178, 126, 230, 0.2);
+}
+
+.profile-section {
+    margin: 100px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-card {
+    background: #050505;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    padding-bottom: 30px;
+    border: 1px solid var(--border);
+}
+
+.card-banner {
+    background: url('https://wallpaperaccess.com/full/171227.jpg') no-repeat center center;
+    background-size: cover;
+    height: 180px;
+}
+
+.card-inner {
+    padding: 0 20px;
+    position: relative;
+}
+
+.avatar-container {
+    display: inline-block;
+    margin-top: -60px;
+    position: relative;
+}
+
+.avatar-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #050505;
+    background: #111;
+    object-fit: cover;
+}
+
+.status-online {
+    width: 28px;
+    height: 28px;
+    background: #23a55a;
+    border-radius: 50%;
+    border: 4px solid #050505;
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+}
+
+.display-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: white;
+}
+
+.user-handle {
+    color: #888;
+    font-size: 1.1rem;
+}
+
+.section-anchor {
+    margin-top: 80px;
+    margin-bottom: 60px;
+}
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.projects-github-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.github-card {
+    background: rgba(15, 12, 25, 0.4);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 140px;
+    transition: 0.2s;
+}
+
+.github-card:hover {
+    border-color: #30363d;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.gh-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.gh-icon {
+    color: var(--text-muted);
+}
+
+.gh-name {
+    color: #58a6ff;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.gh-name:hover {
+    text-decoration: underline;
+}
+
+.gh-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* REMOVENDO OS EMOJIS/STATS DOS PROJETOS */
+.gh-stats {
+    display: none !important;
+}
+
+footer {
+    padding: 80px 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .skills-grid-horizontal, .projects-github-grid {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+    }
+}
